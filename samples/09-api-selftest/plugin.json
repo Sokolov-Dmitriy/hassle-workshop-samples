@@ -1,0 +1,28 @@
+{
+  "id": "sample.selftest",
+  "name": "Пример 09: Автотест API в игре",
+  "version": "0.1.0",
+  "sdk_abi": 1,
+  "category": "utilities",
+  "categories": ["utilities"],
+  "subtag": "Диагностика SDK",
+  "description": "Интерактивный диагностический стенд для проверки контрактов и кодов возврата всех 46 функций WsHostV1 прямо в запущенной игре.",
+  "requires": [],
+  "ui_slots": [],
+  "ui_modify": [],
+  "client_events": [],
+  "network_allowlist": ["httpbin.org"],
+  "notifications": {
+    "enabled": true,
+    "progress": true
+  },
+  "build": {
+    "std": "c++17",
+    "sources": ["src/main.cpp"],
+    "include_dirs": ["src"],
+    "defines": [],
+    "deps": [],
+    "win_libs": [],
+    "tests": ["tests/test_selftest.cpp"]
+  }
+}

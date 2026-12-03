@@ -1,0 +1,28 @@
+{
+  "id": "sample.notifications",
+  "name": "Пример 04: Уведомления и прогресс",
+  "version": "0.1.0",
+  "sdk_abi": 1,
+  "category": "ui",
+  "categories": ["ui", "utilities"],
+  "subtag": "Пример SDK",
+  "description": "Витрина всех видов уведомлений хоста: notify_toast, компактные и расширенные карточки notify_ex, обновление по tag, прогресс-операция и notify_dismiss.",
+  "requires": [],
+  "ui_slots": [],
+  "ui_modify": [],
+  "client_events": [],
+  "network_allowlist": [],
+  "notifications": {
+    "enabled": true,
+    "progress": true
+  },
+  "build": {
+    "std": "c++17",
+    "sources": ["src/main.cpp"],
+    "include_dirs": ["src"],
+    "defines": [],
+    "deps": [],
+    "win_libs": [],
+    "tests": ["tests/test_notifications.cpp"]
+  }
+}

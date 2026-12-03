@@ -1,0 +1,25 @@
+{
+  "id": "sample.http-client",
+  "name": "Пример 06: Фоновые задачи и HTTP",
+  "version": "0.1.0",
+  "sdk_abi": 1,
+  "category": "utilities",
+  "categories": ["utilities"],
+  "subtag": "Пример SDK",
+  "description": "Эталон асинхронной модели SDK: task_post, task_timer, http_request (GET, POST, таймаут, allowlist, запрет из потока игры) и разбор JSON через yyjson.",
+  "requires": [],
+  "ui_slots": [],
+  "ui_modify": [],
+  "client_events": [],
+  "network_allowlist": ["httpbin.org"],
+  "notifications": true,
+  "build": {
+    "std": "c++17",
+    "sources": ["src/main.cpp"],
+    "include_dirs": ["src"],
+    "defines": [],
+    "deps": ["yyjson"],
+    "win_libs": [],
+    "tests": ["tests/test_http.cpp"]
+  }
+}

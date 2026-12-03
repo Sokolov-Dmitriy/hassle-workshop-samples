@@ -1,0 +1,24 @@
+{
+  "id": "sample.hud-prefs",
+  "name": "Пример 02: HUD, настройки и хранение",
+  "version": "0.1.0",
+  "sdk_abi": 1,
+  "category": "ui",
+  "categories": ["ui", "utilities"],
+  "subtag": "Пример SDK",
+  "description": "Неинтерактивный HUD-виджет, все типы настроек вкладки «МОДЫ», SharedPreferences, папка данных плагина и события жизненного цикла.",
+  "requires": [],
+  "ui_slots": [],
+  "ui_modify": [],
+  "client_events": [],
+  "network_allowlist": [],
+  "build": {
+    "std": "c++17",
+    "sources": ["src/main.cpp"],
+    "include_dirs": ["src"],
+    "defines": [],
+    "deps": [],
+    "win_libs": [],
+    "tests": ["tests/test_hud_prefs.cpp"]
+  }
+}

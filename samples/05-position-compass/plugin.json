@@ -1,0 +1,24 @@
+{
+  "id": "sample.compass",
+  "name": "Пример 05: Навигатор и координаты",
+  "version": "0.1.0",
+  "sdk_abi": 1,
+  "category": "transport",
+  "categories": ["ui", "transport"],
+  "subtag": "Пример SDK",
+  "description": "Подписка на координаты игрока (position_subscribe) с динамической сменой интервала и порога дистанции, расчёт курса до метки и форматирование через fmt.",
+  "requires": [],
+  "ui_slots": [],
+  "ui_modify": [],
+  "client_events": [],
+  "network_allowlist": [],
+  "build": {
+    "std": "c++17",
+    "sources": ["src/main.cpp"],
+    "include_dirs": ["src"],
+    "defines": [],
+    "deps": ["fmt"],
+    "win_libs": [],
+    "tests": ["tests/test_compass.cpp"]
+  }
+}

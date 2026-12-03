@@ -1,0 +1,24 @@
+{
+  "id": "sample.chat-commands",
+  "name": "Пример 01: Чат и команды",
+  "version": "0.1.0",
+  "sdk_abi": 1,
+  "category": "chat",
+  "categories": ["chat", "utilities"],
+  "subtag": "Пример SDK",
+  "description": "Стартовый пример работы с чатом, командами (/shelp и префиксированными), сессией игрока, логом и настройками на вкладке «МОДЫ».",
+  "requires": [],
+  "ui_slots": [],
+  "ui_modify": [],
+  "client_events": [],
+  "network_allowlist": [],
+  "build": {
+    "std": "c++17",
+    "sources": ["src/main.cpp"],
+    "include_dirs": ["src"],
+    "defines": [],
+    "deps": [],
+    "win_libs": [],
+    "tests": ["tests/test_chat.cpp"]
+  }
+}

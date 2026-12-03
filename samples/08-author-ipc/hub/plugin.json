@@ -1,0 +1,24 @@
+{
+  "id": "sample.ipc-hub",
+  "name": "Пример 08а: IPC-хаб автора",
+  "version": "0.1.0",
+  "sdk_abi": 1,
+  "category": "utilities",
+  "categories": ["utilities"],
+  "subtag": "Пример SDK",
+  "description": "Ведущий плагин пары: общая папка автора (author_get_data_dir), публикация обычных и sticky-сообщений (author_publish), проверка author_is_loaded.",
+  "requires": [],
+  "ui_slots": [],
+  "ui_modify": [],
+  "client_events": [],
+  "network_allowlist": [],
+  "build": {
+    "std": "c++17",
+    "sources": ["src/main.cpp"],
+    "include_dirs": ["src"],
+    "defines": [],
+    "deps": ["nlohmann_json"],
+    "win_libs": [],
+    "tests": ["tests/test_hub.cpp"]
+  }
+}

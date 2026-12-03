@@ -1,0 +1,24 @@
+{
+  "id": "sample.game-bridge",
+  "name": "Пример 07: Мост с UI игры",
+  "version": "0.1.0",
+  "sdk_abi": 1,
+  "category": "ui",
+  "categories": ["ui", "utilities"],
+  "subtag": "Пример SDK",
+  "description": "Наблюдение за скриптами Coherent UI (ui_subscribe), выполнение безопасного JS (ui_execute), проверка window_is_open и отправка разрешённого клиентского события (send_client_event).",
+  "requires": [],
+  "ui_slots": [],
+  "ui_modify": [],
+  "client_events": ["OnPlayerClientSideKey"],
+  "network_allowlist": [],
+  "build": {
+    "std": "c++17",
+    "sources": ["src/main.cpp"],
+    "include_dirs": ["src"],
+    "defines": [],
+    "deps": [],
+    "win_libs": [],
+    "tests": ["tests/test_bridge.cpp"]
+  }
+}
