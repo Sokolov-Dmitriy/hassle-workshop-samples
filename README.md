@@ -13,7 +13,7 @@
 |---|---|---|---|
 | [samples/01-chat-commands](samples/01-chat-commands) | `sample.chat-commands` | Пример 01: Чат и команды | Подписка на чат, локальный вывод, префиксированные и raw-команды, `send_command`, `session_info`, `log` |
 | [samples/02-hud-settings-prefs](samples/02-hud-settings-prefs) | `sample.hud-prefs` | Пример 02: HUD, настройки и хранение | Неинтерактивный HUD, все контролы «МОДЫ» + `settings_set`, `prefs_*`, `get_data_dir`, события жизненного цикла |
-| [samples/03-interactive-notes](samples/03-interactive-notes) | `sample.notes` | Пример 03: Блокнот, хоткей и буфер | Интерактивное окно (`Esc`, ввод, `select`), хоткей `Alt+N`, `clipboard_read`/`write`, `nlohmann_json` |
+| [samples/03-interactive-notes](samples/03-interactive-notes) | `sample.notes` | Пример 03: Блокнот, хоткей и буфер | Интерактивное окно (`Esc`, ввод, переключатели тегов), хоткей `Alt+N`, `clipboard_read`/`write`, `nlohmann_json` |
 | [samples/04-notifications-lab](samples/04-notifications-lab) | `sample.notifications` | Пример 04: Уведомления и прогресс | `notify_toast`, `notify_ex` (`COMPACT`, `LARGE`, `tag`, `badge`, `facts`, `progress`), `notify_dismiss` |
 | [samples/05-position-compass](samples/05-position-compass) | `sample.compass` | Пример 05: Навигатор и координаты | `position_subscribe`, переподписка с новыми порогами, расчёт расстояния и курса, библиотека `fmt` |
 | [samples/06-http-tasks](samples/06-http-tasks) | `sample.http-client` | Пример 06: Фоновые задачи и HTTP | `task_post`, `task_timer`, `http_request` (GET/POST/таймаут/allowlist/запрет в потоке игры), `yyjson` |
@@ -69,21 +69,25 @@ ctest --preset release-tests --output-on-failure
 cmake --build --preset deploy-dev
 ```
 
-После копирования введите в чате игры `/ws reload` (или перезагрузите конкретный мод: `/ws reload sample.notes`).
+После копирования при первом добавлении нового мода введите в чате игры `/ws load <id>` (или перезапустите игру; при добавлении `sample.ipc-client` сначала загрузите `sample.ipc-hub`). Для обновления уже загруженных dev-модов используйте `/ws reload` или `/ws reload <id>`.
 
 ---
 
 ## Правила для разработчиков модов
-1. **UI на Coherent Gameface**:
+1. **UI на Coherent Gameface и фокус**:
    - Не используйте тег `<button>` с кириллицей — используйте `<div data-ws-action="...">Текст</div>`.
    - Не используйте CSS `gap` — задавайте отступы через `margin-right` / `margin-bottom`.
    - Явно задавайте `font-family: 'Hassle Open Sans', sans-serif` на `<input>` и `<textarea>` (в Gameface шрифт в поля ввода не наследуется от родителя, без него кириллица отображается квадратиками).
    - Используйте переключатели на `<div>` вместо `<select>` (в Gameface нативный `<select>` выводится раскрытым блоком).
+   - Для неинтерактивных оверлеев поверх HUD выставляйте `WS_PAGE_OPT_NONE` (клики и ввод проходят в игру), для диалоговых окон с кнопками и вводом — `WS_PAGE_OPT_INTERACTIVE | WS_PAGE_OPT_ESC_CLOSE` (хост удерживает курсор, клавиатуру и закрывает окно по `Esc`).
    - `<script>` и `<link>` в HTML страницы `ui_page_register` вырезаются хостом; динамически обновляйте DOM через `ui_page_eval` (внутри доступна переменная `root`).
-2. **Потоки и сеть**:
+2. **Потоки, сеть и контракты хоста**:
    - Колбэки игрового потока (`chat`, `ui`, `event`, `settings`, `position`, `page`, `command`, `hotkey`) должны быть быстрыми — без сети, дискового ввода-вывода и блокировок.
+   - `task_timer` принимает минимальный интервал `1000 мс` (меньше — `WS_ERR_ARGUMENT`).
    - `http_request` разрешён только из `task_post` / `task_timer` и только на домены из `network_allowlist`.
    - `clipboard_read` / `clipboard_write` разрешены только синхронно внутри `ws_page_cb`.
+   - `prefs_remove` идемпотентна (всегда возвращает `WS_OK`, если ключ валидный); `prefs_get_str` обнуляет `*out_len = 0` в начале вызова.
+   - В `window_is_open` и `WS_EV_WINDOW_OPEN`/`CLOSE` приходят реальные имена `openInterface(...)` в Hassle Online (`InventoryNew`, `MainMenu`, `Phone`, `Stall`, `Diagnostics`, `TradeItems`, `Interactions`; `Hud` и чат не входят).
 3. **Проверка перед публикацией в каталог**:
    - Каждый пример совместим со статическим сканером `scan_sources.py` конвейера Hassle Workshop.
    - При публикации своего мода используйте шаблон [hassle-workshop-sdk](https://github.com/Sokolov-Dmitriy/hassle-workshop-sdk) или скопируйте нужный пример из `samples/`, заменив `id` (`<author>.<slug>`) и скопировав актуальные `v1/` и `deps/` (для автономной сборки).
